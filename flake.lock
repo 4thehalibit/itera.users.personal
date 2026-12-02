@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795985190,
-        "narHash": "sha256-zzhPEFUMJaEwLssCrOLfP3TwolxAZ0/31SBGhrEUS1E=",
+        "lastModified": 1796226598,
+        "narHash": "sha256-6/OMKmLNevwenFSwvktfReO4caYtNJWcD7PpBb4Gq28=",
         "owner": "lcleveland",
         "repo": "ninjarmm-ncplayer",
-        "rev": "9fd4c07f040e5b3b3e016b47b57bf911426cb532",
+        "rev": "78ffc917689f72b82f49c99e56a10ff00862f463",
         "type": "github"
       },
       "original": {
