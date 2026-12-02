@@ -28,6 +28,10 @@
     # NetBox MCP server, host-scoped for the same reason as the above:
     # the tenant is work infrastructure (http://netbox.lselectric.local).
     ./apps/framework/netbox-mcp.nix
+    # Falcon and Netskope MCP servers, host-scoped for the same reason as the
+    # above: both tenants are work infrastructure.
+    ./apps/framework/falcon-mcp.nix
+    ./apps/framework/netskope-mcp.nix
   ];
 
   itera = {

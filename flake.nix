@@ -67,6 +67,26 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # CrowdStrike Falcon MCP server (Go), stdio/HTTP. Exposes
+    # nixosModules.default (options: services.falcon-mcp.*). Work
+    # infrastructure (the L&S Electric Falcon tenant), so host-scoped exactly
+    # like netbox-mcp above: it rides in through specialArgs and is imported by
+    # hosts/apps/framework/falcon-mcp.nix. Share our nixpkgs.
+    falcon-mcp = {
+      url = "github:lcleveland/falcon-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Netskope MCP server (Go), stdio/HTTP. Exposes nixosModules.default
+    # (options: services.netskope-mcp.*). Work infrastructure (the L&S Electric
+    # Netskope tenant), so host-scoped exactly like netbox-mcp above: it rides
+    # in through specialArgs and is imported by
+    # hosts/apps/framework/netskope-mcp.nix. Share our nixpkgs.
+    netskope-mcp = {
+      url = "github:lcleveland/netskope-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Claude desktop app (Chat/Cowork/Claude Code GUI), official Linux .deb
     # repackaged for NixOS. Personal tool, not corp infra, so it rides in the
     # every-host `modules` list below like ninjarmm-ncplayer rather than being
@@ -86,6 +106,8 @@
       falcon-sensor,
       freshservice-mcp,
       netbox-mcp,
+      falcon-mcp,
+      netskope-mcp,
       claude-desktop,
       ...
     }:
@@ -102,7 +124,17 @@
           # rides along the same way: importing a flake's module is an
           # import-time choice, not a `config.*` option, and this one is
           # framework-only so it must not land in the `modules` list.
-          specialArgs = { inherit itera netskope falcon-sensor freshservice-mcp netbox-mcp; };
+          specialArgs = {
+            inherit
+              itera
+              netskope
+              falcon-sensor
+              freshservice-mcp
+              netbox-mcp
+              falcon-mcp
+              netskope-mcp
+              ;
+          };
           modules = [
             itera.nixosModules.default
             ninjarmm-ncplayer.nixosModules.default

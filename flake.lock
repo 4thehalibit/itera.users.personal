@@ -218,6 +218,26 @@
         "type": "github"
       }
     },
+    "falcon-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796226233,
+        "narHash": "sha256-HUwJ1wRdWgFK0M3eK+vSBHQNTD06YxuQ9qlFN2bwnDU=",
+        "owner": "lcleveland",
+        "repo": "falcon-mcp",
+        "rev": "9b6c518211ecede5be105c8a0230c66fb1c26708",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lcleveland",
+        "repo": "falcon-mcp",
+        "type": "github"
+      }
+    },
     "falcon-sensor": {
       "inputs": {
         "nixpkgs": [
@@ -476,6 +496,26 @@
         "type": "github"
       }
     },
+    "netskope-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796226247,
+        "narHash": "sha256-37aLA4vjm9+efw6lmKzouVA4H0Onxr9z6nDgnSqn9zo=",
+        "owner": "lcleveland",
+        "repo": "netskope-mcp",
+        "rev": "344a9f8f2490f3a8abb550fa0796ddb39a5ba0b9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lcleveland",
+        "repo": "netskope-mcp",
+        "type": "github"
+      }
+    },
     "ninjarmm-ncplayer": {
       "inputs": {
         "nixpkgs": [
@@ -616,12 +656,14 @@
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
+        "falcon-mcp": "falcon-mcp",
         "falcon-sensor": "falcon-sensor",
         "freshservice-mcp": "freshservice-mcp",
         "hjem": "hjem",
         "itera": "itera",
         "netbox-mcp": "netbox-mcp",
         "netskope": "netskope",
+        "netskope-mcp": "netskope-mcp",
         "ninjarmm-ncplayer": "ninjarmm-ncplayer",
         "nixpkgs": "nixpkgs"
       }
