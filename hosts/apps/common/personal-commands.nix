@@ -42,7 +42,7 @@ let
     mkdir -p "$HOME/Documents/Personal"
     cd "$HOME/Documents/Personal" 2>/dev/null || cd "$HOME"
     if [ -t 1 ]; then
-      printf '\033]11;#03200F\a'
+      printf '\033]11;#0B3D1E\a'
       trap 'printf "\033]111\a"' EXIT
       trap exit INT TERM HUP
     fi
