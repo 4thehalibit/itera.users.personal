@@ -33,8 +33,12 @@ let
   # launched from ~/Documents/Personal (also persisted), so work and home share
   # nothing. The terminal background also goes dark green (OSC 11) for the session
   # and resets on exit. Picked by name, not detected: `claude` stays the work one.
+  # ENABLE_CLAUDEAI_MCP_SERVERS=false also hides the account-level claude.ai
+  # connectors (they follow the login, not the config dir), so a home session
+  # does not see the work Microsoft 365 and Freshservice ones.
   claudeHome = pkgs.writeShellScriptBin "claude.home" ''
     export CLAUDE_CONFIG_DIR="$HOME/.config/claude-home"
+    export ENABLE_CLAUDEAI_MCP_SERVERS=false
     mkdir -p "$HOME/Documents/Personal"
     cd "$HOME/Documents/Personal" 2>/dev/null || cd "$HOME"
     if [ -t 1 ]; then
