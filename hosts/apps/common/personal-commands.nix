@@ -19,22 +19,30 @@ let
   # the Claude "project" (memory/history live under -home-vwestberg-claude), so
   # ensure it exists — impermanence wipes $HOME each boot and ~/claude is not on
   # the persist allowlist, so mkdir it here rather than relying on it surviving.
+  # This is the work profile: it always uses the default ~/.claude config dir, so
+  # unset CLAUDE_CONFIG_DIR in case a home session leaked it into the environment.
   claudeCmd = pkgs.writeShellScriptBin "claude" ''
+    unset CLAUDE_CONFIG_DIR
     mkdir -p "$HOME/claude"
     cd "$HOME/claude" 2>/dev/null || cd "$HOME"
     exec ${pkgs.claude-code}/bin/claude "$@"
   '';
 
-  # claude.home: the same claude, but the terminal background goes dark green
-  # (OSC 11) for the session and resets on exit, so a session used for home work
-  # is easy to tell apart. Picked by name, not detected: `claude` stays stock.
+  # claude.home: the home profile. A separate Claude config dir (settings, login,
+  # MCP servers, history, memory) under ~/.config, which itera already persists,
+  # launched from ~/Documents/Personal (also persisted), so work and home share
+  # nothing. The terminal background also goes dark green (OSC 11) for the session
+  # and resets on exit. Picked by name, not detected: `claude` stays the work one.
   claudeHome = pkgs.writeShellScriptBin "claude.home" ''
+    export CLAUDE_CONFIG_DIR="$HOME/.config/claude-home"
+    mkdir -p "$HOME/Documents/Personal"
+    cd "$HOME/Documents/Personal" 2>/dev/null || cd "$HOME"
     if [ -t 1 ]; then
       printf '\033]11;#03200F\a'
       trap 'printf "\033]111\a"' EXIT
       trap exit INT TERM HUP
     fi
-    ${claudeCmd}/bin/claude "$@"
+    ${pkgs.claude-code}/bin/claude "$@"
   '';
 
   # sudo-askpass: GUI password prompt for sudo when there is no terminal to ask on,
