@@ -23,6 +23,11 @@ let
   # unset CLAUDE_CONFIG_DIR in case a home session leaked it into the environment.
   claudeCmd = pkgs.writeShellScriptBin "claude" ''
     unset CLAUDE_CONFIG_DIR
+    # In tuios, label this session so work and home panes are told apart.
+    if [ -n "$TUIOS_ENV" ] && command -v tuios >/dev/null; then
+      tuios set-session-name Work >/dev/null 2>&1
+      tuios set-session-accent blue >/dev/null 2>&1
+    fi
     mkdir -p "$HOME/claude"
     cd "$HOME/claude" 2>/dev/null || cd "$HOME"
     exec ${pkgs.claude-code}/bin/claude "$@"
@@ -35,10 +40,15 @@ let
   # and resets on exit. Picked by name, not detected: `claude` stays the work one.
   # ENABLE_CLAUDEAI_MCP_SERVERS=false also hides the account-level claude.ai
   # connectors (they follow the login, not the config dir), so a home session
-  # does not see the work Microsoft 365 and Freshservice ones.
+  # does not see the work Microsoft 365 and Freshservice ones. Inside tuios it also
+  # labels the session "Personal" with a green accent (`claude` does Work, blue).
   claudeHome = pkgs.writeShellScriptBin "claude.home" ''
     export CLAUDE_CONFIG_DIR="$HOME/.config/claude-home"
     export ENABLE_CLAUDEAI_MCP_SERVERS=false
+    if [ -n "$TUIOS_ENV" ] && command -v tuios >/dev/null; then
+      tuios set-session-name Personal >/dev/null 2>&1
+      tuios set-session-accent green >/dev/null 2>&1
+    fi
     mkdir -p "$HOME/Documents/Personal"
     cd "$HOME/Documents/Personal" 2>/dev/null || cd "$HOME"
     if [ -t 1 ]; then
