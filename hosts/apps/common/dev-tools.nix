@@ -11,6 +11,10 @@
     nixfmt
     fastfetch
     sox # Claude Code /voice mic recording (`rec`)
+    # adb + fastboot for flashing the old tablet. No udev package or `adbusers`
+    # group: systemd's 70-uaccess.rules sets ID_DEBUG_APPLIANCE=android on ADB and
+    # Fastboot interfaces and tags them uaccess, so the seat-local user gets access.
+    android-tools
   ];
 
   programs.nix-ld = {
