@@ -49,6 +49,18 @@ let
     ${pkgs.claude-code}/bin/claude "$@"
   '';
 
+  # claude.network: the work profile launched from ~/Documents/Network, so network
+  # tasks get their own project memory, session history and CLAUDE.md. Same default
+  # ~/.claude config dir as `claude` (same login and MCP servers), so unset
+  # CLAUDE_CONFIG_DIR like it does. ~/Documents is persisted, unlike ~/claude, so
+  # the CLAUDE.md in the folder survives reboots.
+  claudeNetwork = pkgs.writeShellScriptBin "claude.network" ''
+    unset CLAUDE_CONFIG_DIR
+    mkdir -p "$HOME/Documents/Network"
+    cd "$HOME/Documents/Network" 2>/dev/null || cd "$HOME"
+    exec ${pkgs.claude-code}/bin/claude "$@"
+  '';
+
   # sudo-askpass: GUI password prompt for sudo when there is no terminal to ask on,
   # i.e. commands run by Claude Code (its shell has no tty, and `!` does not give
   # it one). sudo.conf below points sudo at this; in a real terminal sudo still
@@ -202,6 +214,7 @@ in
     # wrapper and `claude` no longer cd's into ~/claude first.
     (lib.hiPrio claudeCmd)
     claudeHome
+    claudeNetwork
     sudoAskpass
     freshworks
     rebuild
