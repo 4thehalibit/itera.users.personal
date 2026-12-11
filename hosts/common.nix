@@ -33,7 +33,7 @@
     ./apps/common/mango-keybinds.nix # personal mango keybinds (hardware-agnostic)
     ./apps/common/wezterm.nix # force OpenGL front-end (WebGpu crashes 2nd window on amdgpu)
     ./apps/common/wallpaper.nix # Astros wallpaper + lock/greeter wallpaper paths
-    ./apps/common/thumb-buttons-tuios.nix # LIFT thumb buttons = Alt+Left/Right while tuios has focus
+    ./apps/common/thumb-buttons-tuios.nix # LIFT thumb buttons = prev/next tuios window while tuios has focus
   ];
 
   # Git identity. No upstream itera battery for this yet, so write ~/.gitconfig

@@ -1,7 +1,11 @@
-# Logitech LIFT thumb buttons send Alt+Left / Alt+Right while tuios has focus.
+# Logitech LIFT thumb buttons cycle tuios windows (back = previous, forward =
+# next) while tuios has focus.
 #
-# tuios already binds alt+left / alt+right to "focus the pane to the left/right"
-# (`tuios keybinds explain alt+left`), so the mouse only has to type the chord.
+# tuios already binds alt+p / alt+n in terminal mode to terminal_prev_window /
+# terminal_next_window (`tuios keybinds list`), so the mouse only has to type
+# the chord. NOT alt+left / alt+right: those are directional (terminal_focus_*),
+# and with windows stacked above and below they skip or miss panes. The
+# prev/next pair walks every window regardless of position.
 #
 # WHY input-remapper + a focus watcher, not something lighter:
 #   - mango's mousebind only runs compositor actions; it cannot type a key into
@@ -46,8 +50,8 @@ let
   };
 
   presetJson = builtins.toJSON [
-    (mapButton 275 "KEY_LEFT") # BTN_SIDE, back
-    (mapButton 276 "KEY_RIGHT") # BTN_EXTRA, forward
+    (mapButton 275 "KEY_P") # BTN_SIDE, back: previous window
+    (mapButton 276 "KEY_N") # BTN_EXTRA, forward: next window
   ];
 
   watcher = pkgs.writeShellScript "tuios-thumb-buttons" ''
@@ -92,7 +96,7 @@ in
   };
 
   systemd.user.services.tuios-thumb-buttons = {
-    description = "Thumb buttons send Alt+Left/Right only while tuios (wezterm) has focus";
+    description = "Thumb buttons send Alt+P/Alt+N only while tuios (wezterm) has focus";
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
