@@ -19,9 +19,8 @@
 # Output uses evdev names (KEY_LEFTALT, KEY_LEFT): the X keysym names (Alt_L,
 # Left) do not validate because input-remapper finds no xmodmap here.
 #
-# Button codes: HID back/forward normally arrive as BTN_SIDE (275) / BTN_EXTRA
-# (276). BTN_BACK (278) / BTN_FORWARD (277) are mapped too in case this mouse
-# reports them that way; the unused pair is inert.
+# Button codes read from the mouse itself (2026-12-11): the back thumb button
+# sends BTN_SIDE (275), the forward one BTN_EXTRA (276).
 #
 # ponytail: if the mouse reconnects (Bluetooth sleep/wake) while tuios stays
 # focused, the preset is off until focus leaves and returns. Fix would be
@@ -48,9 +47,7 @@ let
 
   presetJson = builtins.toJSON [
     (mapButton 275 "KEY_LEFT") # BTN_SIDE, back
-    (mapButton 278 "KEY_LEFT") # BTN_BACK
     (mapButton 276 "KEY_RIGHT") # BTN_EXTRA, forward
-    (mapButton 277 "KEY_RIGHT") # BTN_FORWARD
   ];
 
   watcher = pkgs.writeShellScript "tuios-thumb-buttons" ''
@@ -84,6 +81,15 @@ in
   services.input-remapper.enable = true;
 
   hjem.users.vwestberg.files."${configDir}/presets/${device}/${preset}.json".text = presetJson;
+
+  # input-remapper-control and the daemon both refuse a config dir without
+  # config.json ("does not exist", exit 6), so every start/stop failed until this
+  # existed. The version matches the package so the per-call migration finds
+  # nothing to do and never tries to write this read-only store symlink.
+  hjem.users.vwestberg.files."${configDir}/config.json".text = builtins.toJSON {
+    version = pkgs.input-remapper.version;
+    autoload = { };
+  };
 
   systemd.user.services.tuios-thumb-buttons = {
     description = "Thumb buttons send Alt+Left/Right only while tuios (wezterm) has focus";
