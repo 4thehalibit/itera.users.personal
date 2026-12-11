@@ -78,6 +78,21 @@
     cowork.kvmUsers = [ "vwestberg" ];
   };
 
+  # Bluetooth TRIAL (2026-12-11): the Logitech LIFT (BLE mouse) sometimes shows up
+  # but never finishes connecting. bluetoothd logged HOG "Request attribute has
+  # encountered an unlikely error" reads on 2026-12-10, the link-not-encrypted-yet
+  # pattern. Privacy off: itera defaults host address privacy to network/on, a
+  # known cause of flaky LE HID reconnects. FastConnectable: quicker HID
+  # reconnects, a little more power. JustWorksRepairing: re-pair without a
+  # confirm prompt. These apply to every Bluetooth device (also the JBL
+  # headphones). Revert by deleting this block; keep it only if the mouse stops
+  # failing to connect.
+  hardware.bluetooth.settings.General = {
+    Privacy = lib.mkForce "off";
+    FastConnectable = true;
+    JustWorksRepairing = "always";
+  };
+
   # Allow vesktop's pinned electron (see apps/common/vesktop.nix note).
   nixpkgs.config.permittedInsecurePackages = [ "electron-40.10.5" ];
 

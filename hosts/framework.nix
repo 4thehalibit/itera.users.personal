@@ -311,4 +311,16 @@
   # expected upstream. On itera/unstable it is likely already fixed — VERIFY BT
   # after first boot and only pin a kernel here if it regresses (see eiros memory
   # note). itera.personal deliberately dropped these quirks too.
+  #
+  # TRIAL (2026-12-11, with the BlueZ settings in common.nix): devices that start
+  # the connection themselves (headphones powered on, the LIFT mouse waking) were
+  # seen but did not connect. The kernel logged "hci0: ACL packet for unknown
+  # connection handle" when the headphones came back, while a host-initiated
+  # `bluetoothctl connect` worked at once. The controller (USB 0e8d:e616) had USB
+  # autosuspend on (power/control=auto, 2000 ms delay), so keep it powered. A udev
+  # rule instead of the btusb enable_autosuspend modprobe option so it also
+  # applies without a reboot. Costs a little idle power. Revert by deleting it.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", ATTR{idProduct}=="e616", ATTR{power/control}="on"
+  '';
 }
