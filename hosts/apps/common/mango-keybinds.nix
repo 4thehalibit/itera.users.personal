@@ -135,7 +135,7 @@ in
 
       # --- laptop monitor reposition (home vs office) ------------------------
       monitor_home              = { modifierKeys = [ "SUPER" ];         flagModifiers = [ "s" ]; keySymbol = "h";      mangoCommand = "spawn_shell"; commandArguments = "wlr-randr --output eDP-1 --pos 2560,220"; };
-      monitor_office            = { modifierKeys = [ "SUPER" ];         flagModifiers = [ "s" ]; keySymbol = "o";      mangoCommand = "spawn_shell"; commandArguments = "wlr-randr --output eDP-1 --pos 5120,220"; };
+      monitor_office            = { modifierKeys = [ "SUPER" ];         flagModifiers = [ "s" ]; keySymbol = "o";      mangoCommand = "spawn_shell"; commandArguments = "wlr-randr --output eDP-1 --pos 5120,1660"; };
 
       # --- web apps ----------------------------------------------------------
       webapp_chatgpt            = { modifierKeys = [ "SUPER" "SHIFT" ]; flagModifiers = [ "s" ]; keySymbol = "a";      mangoCommand = "spawn"; commandArguments = "vivaldi --app=https://chatgpt.com"; };

@@ -99,7 +99,8 @@
     keyboard.layout = "us";
 
     # Three-monitor layout, translated from eiros mangowc.nix monitorrule.
-    # Home = single VX3211-4K 4K panel; work = two stacked ViewSonics + laptop.
+    # Home = single VX3211-4K 4K panel; work = 49" ultrawide with a 27" above it
+    # (rotated 180) and the laptop panel off.
     # NOTE verify DP-10 rotation direction after first boot (eiros `rr:2`).
     programs.mango.monitors = {
       # Home: single 4K monitor. mango matches monitorrule by the `name:` token
@@ -136,19 +137,35 @@
         height = 1440;
         refresh = 120;
         x = 0;
-        y = 0;
+        y = 1440; # the 27" KTC sits above it, so the ultrawide starts one panel height down
         scale = 1;
       };
+      # Work: 27" KTC H27T27 mounted above the ultrawide, physically upside down,
+      # so it is rotated 180. Centered over the 5120-wide ultrawide ((5120-2560)/2=1280).
+      # No serial (the panel reports none); matched by connector regex + model, so a
+      # dock replug that renumbers DP-9 does not matter.
+      "H27T27" = {
+        name = "^DP-[0-9]+$";
+        model = "H27T27";
+        width = 2560;
+        height = 1440;
+        refresh = 60;
+        x = 1280;
+        y = 0;
+        scale = 1;
+        transform = "180";
+      };
       # Laptop panel: work position is right of the 5120-wide ultrawide, vertically
-      # centered against its 1440px height ((1440-1000)/2=220). SUPER+h / the home
-      # startup hook below move it to the home position (2560,220).
+      # centered against its 1440px height, which now starts at y=1440
+      # (1440+(1440-1000)/2=1660). At work it is switched off by the startup hook
+      # below; SUPER+h / the home startup hook move it to the home position (2560,220).
       "eDP-1" = {
         name = "^eDP-1$";
         width = 2560;
         height = 1600;
         refresh = 165;
         x = 5120;
-        y = 220;
+        y = 1660;
         scale = 1.6;
       };
     };
@@ -158,8 +175,13 @@
     # come up blank, then move the laptop panel to its home position (2560,220).
     # Harmless at the office (grep finds no VX3211-4K, so the cycle is skipped).
     # wlr-randr is on PATH via apps/common/personal-commands.nix.
+    # Office: when the ultrawide is present, switch the laptop panel off. This is a
+    # login hook, not a monitor rule, because a `disable:1` rule on eDP-1 would also
+    # blank the laptop at home and on the road, where it is often the only screen.
+    # Docked after login: `wlr-randr --output eDP-1 --off` by hand; `--on` brings it back.
     users.vwestberg.programs.mango.extraConfig = ''
       exec_once=sh -c 'sleep 15 && output=$(wlr-randr | grep VX3211-4K | awk "{print \$1}") && [ -n "$output" ] && wlr-randr --output "$output" --off && sleep 2 && wlr-randr --output "$output" --on && sleep 1 && wlr-randr --output eDP-1 --pos 2560,220'
+      exec_once=sh -c 'sleep 15 && wlr-randr | grep -q XG49DH16C && wlr-randr --output eDP-1 --off'
     '';
   };
 
