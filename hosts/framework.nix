@@ -172,7 +172,10 @@
     # nvidia stays OFF (itera.nvidia is opt-in) — matches eiros.
 
     # Home startup fix: after login, re-sync the VX3211-4K (off/on) so it doesn't
-    # come up blank, then move the laptop panel to its home position (2560,220).
+    # come up blank, pin it at 0,0, then move the laptop panel to its home
+    # position (2560,220) to its right. The pin is needed because DMS writes
+    # ~/.config/mango/dms/outputs.conf, which overrides the rules above and can
+    # keep a stale y offset from the work layout (it left the panel at 0,1440).
     # Harmless at the office (grep finds no VX3211-4K, so the cycle is skipped).
     # wlr-randr is on PATH via apps/common/personal-commands.nix.
     # Office: when the ultrawide is present, switch the laptop panel off. This is a
@@ -180,7 +183,7 @@
     # blank the laptop at home and on the road, where it is often the only screen.
     # Docked after login: `wlr-randr --output eDP-1 --off` by hand; `--on` brings it back.
     users.vwestberg.programs.mango.extraConfig = ''
-      exec_once=sh -c 'sleep 15 && output=$(wlr-randr | grep VX3211-4K | awk "{print \$1}") && [ -n "$output" ] && wlr-randr --output "$output" --off && sleep 2 && wlr-randr --output "$output" --on && sleep 1 && wlr-randr --output eDP-1 --pos 2560,220'
+      exec_once=sh -c 'sleep 15 && output=$(wlr-randr | grep VX3211-4K | awk "{print \$1}") && [ -n "$output" ] && wlr-randr --output "$output" --off && sleep 2 && wlr-randr --output "$output" --on && wlr-randr --output "$output" --pos 0,0 && sleep 1 && wlr-randr --output eDP-1 --pos 2560,220'
       exec_once=sh -c 'sleep 15 && wlr-randr | grep -q XG49DH16C && wlr-randr --output eDP-1 --off'
     '';
   };
