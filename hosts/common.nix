@@ -24,6 +24,7 @@
     ./apps/common/exo.nix # `exo` Exchange Online PowerShell (admin device login)
     ./apps/common/dev-tools.nix
     ./apps/common/flake-preflight.nix # `flake-eval` preflight + weekly input check
+    ./apps/common/git-eod-push.nix # weekday 4:30 PM push of existing commits (`git-eod-push --dry-run`)
     ./apps/common/watchtower.nix # security dashboard tray icon + server
 
     # Kept personal automations / tools.
