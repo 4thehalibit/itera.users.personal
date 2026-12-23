@@ -22,6 +22,7 @@
     ./apps/common/eml-viewer.nix # lightweight .eml viewer (renders to browser)
     ./apps/common/phisher-triage.nix # `phisher` PhishER triage CLI (~/Documents/phisher-triage)
     ./apps/common/exo.nix # `exo` Exchange Online PowerShell (admin device login)
+    ./apps/common/graph.nix # `graph` Microsoft Graph PowerShell (admin browser sign-in)
     ./apps/common/dev-tools.nix
     ./apps/common/flake-preflight.nix # `flake-eval` preflight + weekly input check
     ./apps/common/git-eod-push.nix # weekday 4:30 PM push of existing commits (`git-eod-push --dry-run`)
